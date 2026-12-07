@@ -6,14 +6,7 @@ import live.Switchly.api.model.Flag;
 import live.Switchly.api.Service.FlagService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -31,7 +24,7 @@ public class FlagController {
     @PostMapping("/projects/{projectId}/flags")
     @ResponseStatus(HttpStatus.CREATED)
     public Flag create(@PathVariable UUID projectId, @Valid @RequestBody CreateFlagRequest request) {
-        return flagService.create(projectId, request.key(), request.name());
+        return flagService.create(projectId, request.key(), request.name(), request.description());
     }
 
     @GetMapping("/projects/{projectId}/flags")
@@ -47,5 +40,10 @@ public class FlagController {
     @PutMapping("/flags/{flagId}/state")
     public Flag setState(@PathVariable UUID flagId, @Valid @RequestBody UpdateFlagStateRequest request) {
         return flagService.setEnabled(flagId, request.enabled());
+    }
+    @DeleteMapping("/flags/{flagId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable UUID flagId) {
+        flagService.delete(flagId);
     }
 }

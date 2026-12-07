@@ -21,14 +21,19 @@ public class FlagService {
         this.flagRepository = flagRepository;
     }
 
-    public Flag create(UUID projectId, String key, String name) {
+    public void delete(UUID id) {
+        getById(id);
+        flagRepository.deleteById(id);
+    }
+
+    public Flag create(UUID projectId, String key, String name, String description) {
         Project project = projectService.getById(projectId);  // 404 if it doesn't exist
 
         if (flagRepository.existsByProjectIdAndKey(projectId, key)) {
             throw new conflictException("A flag with key '" + key + "' already exists in this project");
         }
 
-        Flag flag = new Flag(UUID.randomUUID(), project.getOrganizationId(), project.getId(), key, name, false);
+        Flag flag = new Flag(UUID.randomUUID(), project.getOrganizationId(), project.getId(), key, name, description ,false);
         return flagRepository.save(flag);
     }
 

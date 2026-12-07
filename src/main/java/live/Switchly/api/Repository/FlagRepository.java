@@ -10,6 +10,8 @@ public interface FlagRepository {
 
     Flag save(Flag flag);
 
+    void deleteById(UUID id);
+
     Optional<Flag> findById(UUID id);
 
     List<Flag> findByProjectId(UUID projectId);
